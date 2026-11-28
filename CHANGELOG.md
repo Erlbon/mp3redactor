@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28#01 -- redactor_common 2026-11-28-01
+
+- The family's shared library moves to 2026-11-28-01 (one pin across the family). It brings the fixes from its
+  code review: a lookup that fails on one song shows the error on that row instead of losing the whole batch, and
+  the overwrite review reads enum fields by their value.
+
 ## 2026-11-27#06 -- Checks that turned out real (code review batch 4)
 
 - **Redact no longer replaces a song that another program saved while Redact was running.** It compares the file's
