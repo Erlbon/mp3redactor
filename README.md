@@ -1,5 +1,7 @@
 # The ɯP3 Redactor
 
+**Screenshots and downloads:** [erlbon.github.io/mp3redactor](https://erlbon.github.io/mp3redactor/)
+
 Windows GUI utility (Python/PyQt6) for bulk-checking and bulk-editing
 MP3 metadata. Sibling project to the EPUB and Video Redactors,
 mp3tag-inspired UX.
