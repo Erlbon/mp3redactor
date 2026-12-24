@@ -35,7 +35,8 @@ def add_analyze_parser(sub) -> None:
     parser.add_argument("--bpm", action="store_true", help="detect the tempo")
     parser.add_argument("--key", action="store_true", help="detect the musical key (built in; keyfinder-cli only as a fallback)")
     parser.add_argument("--loudness", action="store_true", help="measure the integrated loudness (LUFS) and the gain to the target")
-    parser.add_argument("--save", action="store_true", help="write the results into the files' tags (BPM, key, scan stamps)")
+    parser.add_argument("--save", action="store_true", help="write the results into the files' tags (BPM, key, loudness, scan "
+                        "stamps); the old values are not kept")
     add_common_options(parser)
     parser.set_defaults(handler=run_analyze)
 

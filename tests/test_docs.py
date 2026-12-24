@@ -1,7 +1,7 @@
 """
-The documentation matches the app (2026-10-13 tidy-up): README.md's menu
+The documentation matches the app (2026-10-13 tidy-up): ABOUT.md's menu
 table names every real menu item, Help > About shows ABOUT.md and the exe
-bundles it, and the README no longer calls shipped features unbuilt.
+bundles it, and no page calls shipped features unbuilt or uses old menu names.
 """
 
 import os
@@ -32,8 +32,8 @@ def _menu_items(menu, path=()):
             yield path, label, [k.toString() for k in action.shortcuts()]
 
 
-def test_the_readme_menu_table_names_every_menu_item_and_shortcut(window):
-    section = _section((ROOT / "README.md").read_text(encoding="utf-8"), "## Menus and shortcuts")
+def test_the_about_menu_table_names_every_menu_item_and_shortcut(window):
+    section = _section((ROOT / "ABOUT.md").read_text(encoding="utf-8"), "## Menus and shortcuts")
     missing = []
     for top in window.menuBar().actions():
         for path, label, keys in _menu_items(top.menu(), (top.text().replace("&", ""),)):
@@ -44,14 +44,15 @@ def test_the_readme_menu_table_names_every_menu_item_and_shortcut(window):
             if label not in section:
                 missing.append(" > ".join(path + (label,)))
             missing += [f"{label} [{key}]" for key in keys if key not in section]
-    assert missing == [], f"README.md's Menus and shortcuts section does not mention: {missing}"
+    assert missing == [], f"ABOUT.md's Menus and shortcuts section does not mention: {missing}"
 
 
-def test_the_readme_has_no_old_menu_names():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for old in ("Operations menu", "Import menu", "Settings > Locate", "Settings > Add/Remove", "(Import menu, `F3`)"):
-        assert old not in text, old
-    assert "not yet built" not in text
+def test_the_pages_have_no_old_menu_names():
+    for page in ("README.md", "ABOUT.md", "docs/DEVELOPING.md"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        for old in ("Operations menu", "Import menu", "Settings > Locate", "Settings > Add/Remove", "(Import menu, `F3`)"):
+            assert old not in text, (page, old)
+        assert "not yet built" not in text, page
 
 
 def test_help_about_shows_about_md_and_the_exe_bundles_it():

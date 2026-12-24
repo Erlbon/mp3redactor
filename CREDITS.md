@@ -1,12 +1,12 @@
 # Credits
 
-The ɏP3 Redactor is built on the work of a number of other projects.
+The ɯP3 Redactor (MP3 Redactor) is built on the work of a number of other projects.
 
 ## Shared foundation
 
 - **[redactor_common](https://github.com/erlbon/redactor_common)** — the
-  UI/logic package shared with its sibling tools (epub, video). See its
-  own version line above for which build is vendored here.
+  package of code that all the Redactor programs share. Help > About
+  shows its version.
 
 ## Libraries
 
@@ -37,7 +37,7 @@ system or in `tools/`:
   for the built-in port, if that fails on a file.
 - **[Chromaprint](https://acoustid.org/chromaprint)** (`fpcalc`, LGPL
   2.1) — the audio fingerprints for identifying songs by sound. Optional;
-  found on PATH or via Settings > Locate External Tools, never bundled.
+  found on PATH or via Tools > External Tools, never bundled.
 - **[keyfinder-cli](https://github.com/EvanPurkhiser/keyfinder-cli)**
   (v2+) — musical key detection; now only a fallback for files the
   built-in port cannot decode.
@@ -45,10 +45,10 @@ system or in `tools/`:
 ## Online services
 
 - **[MusicBrainz](https://musicbrainz.org/)** — the open music
-  encyclopedia behind Import > Look Up via MusicBrainz (release search
+  encyclopedia behind Metadata > Look Up > MusicBrainz (release search
   and track lists, via its web service; core data CC0).
 - **[Cover Art Archive](https://coverartarchive.org/)** — release cover
-  previews in that lookup (shown only, never embedded by it).
+  pictures, in that lookup and in Redact.
 - **[AcoustID](https://acoustid.org/)** — identifies songs by their
   sound in that lookup: audio fingerprints matched to MusicBrainz
   recordings (its web service).

@@ -9,6 +9,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import gui.main_window as mw  # noqa: E402
 from core.tag_reader import load_tags  # noqa: E402
 from core.tag_writer import save_tags  # noqa: E402
+import pytest
 from PyQt6.QtWidgets import QLabel  # noqa: E402
 from tests.test_cover_gui import _app, _load, window  # noqa: E402,F401
 from tests.test_edit_keeps_selection import _apply, _select  # noqa: E402
@@ -120,6 +121,41 @@ def test_export_copy_runs_under_progress_and_reports_errors(window, tmp_path, mo
     window.open_rename_dialog()
     assert calls == ["Copying files..."]
     assert out.exists() and a.path.exists()
+
+
+@pytest.mark.parametrize("export", [True, False])
+def test_rename_and_export_never_replace_a_file_that_appeared_after_the_preview(window, tmp_path, monkeypatch, export):
+    (a,) = _load(window, tmp_path, ["a.mp3"])
+    _select(window, a)
+    old, out = str(a.path), tmp_path / "taken.mp3"
+    out.write_bytes(b"someone else's file")
+
+    class FakeDialog:
+        DialogCode = mw.QDialog.DialogCode
+
+        def __init__(self, *args, **kwargs):
+            self.pattern_edit = type("E", (), {"text": lambda self: "x"})()
+
+        def exec(self):
+            return self.DialogCode.Accepted
+
+        def is_export_mode(self):
+            return export
+
+        def is_move_mode(self):
+            return False
+
+        def planned_renames(self):
+            return [(a, old, str(out))]
+
+    said = []
+    monkeypatch.setattr(mw, "RenamePatternDialog", FakeDialog)
+    for kind in ("warning", "information", "critical"):
+        monkeypatch.setattr(mw.QMessageBox, kind, lambda *args, **kw: said.append(str(args[2])))
+    window.open_rename_dialog()
+    assert out.read_bytes() == b"someone else's file"
+    assert str(a.path) == old and a.path.exists()
+    assert any("already exists" in text for text in said)
 
 
 def test_lyrics_dialog_header_shows_raw_tag_text_as_plain_text(window, tmp_path):

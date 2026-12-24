@@ -10,7 +10,7 @@ PyQt6 Windows desktop tool for bulk-checking and bulk-editing MP3 metadata, mp3t
 - Bump version: `.venv/Scripts/python bump_version.py`
 
 ## Layout
-`core/` (`tag_writer.py`, `ffmpeg_probe.py`, `mp3_converter.py`, `keyfinder_runner.py`), `gui/` (`tag_panel.py`), `mp3cli/` (the command line), `tools/`, `main.py`, `CHANGELOG.md`. `ABOUT.md` is the user-facing page (Help > About) and documents every command-line option (tests/test_cli.py checks it); `README.md` is the developer's page with the menu/shortcut table (tests/test_docs.py checks it against the real menus).
+`core/` (`tag_writer.py`, `ffmpeg_probe.py`, `mp3_converter.py`, `keyfinder_runner.py`), `gui/` (`tag_panel.py`), `mp3cli/` (the command line), `tools/`, `main.py`, `CHANGELOG.md`. `ABOUT.md` is the user-facing page (Help > About) and documents every command-line option (tests/test_cli.py checks it); it also holds the menu/shortcut table (tests/test_docs.py checks it against the real menus). `README.md` is a short page for users; `docs/DEVELOPING.md` is the developer's page.
 
 ## Domain notes
 - Integrity check and fix: `core/mp3_validator.py`, an in-process port of mp3val 0.1.8 (quirks kept: it must print the same lines and write byte-identical fixed files; check with `tools/compare_mp3val.py`); mp3val.exe only as a fallback. Deep check and loudness: ffmpeg/ffprobe. Key detection: `keyfinder-cli` (no upstream Windows binary; see [keyfinder-cli-windows](https://github.com/Erlbon/keyfinder-cli-windows)). BPM: `aubio` bindings in-process (the `aubio-ledfx` fork; building locally needs MSVC Build Tools). Tags: `mutagen` in-process.

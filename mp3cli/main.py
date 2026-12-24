@@ -33,7 +33,7 @@ PROG = "mp3redactor"
 # against COMMANDS), --json/--quiet/--output via make_output, Output always closed.
 build_parser, main = make_main(
     PROG, APP_VERSION,
-    "The MP3 Redactor on the command line: inspect, tag, rename, convert, analyze and bind MP3 files.",
+    "The MP3 Redactor on the command line: inspect, tag, rename, convert and analyze MP3 files, and make audiobooks.",
     [
         cmd_tags.add_info_parser,
         cmd_tags.add_set_parser,

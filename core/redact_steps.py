@@ -390,7 +390,7 @@ class IntegrityStep(Mp3Step):
         "problems are repaired (on a copy -- the original goes to the Recycle Bin) and the file is checked "
         "again, and that result is stamped; with it off, problems are only reported. A fix also leaves "
         "mp3val's backup of the original beside the file as <name>.mp3.bak, unless Tools > Preferences > Fixing deletes .bak files automatically "
-        "(delete leftover .bak files by hand: they are plain copies of the original). A tool failure is never "
+        "(delete these .bak files by hand: they are copies of the original). A tool failure is never "
         "stamped and never triggers a fix."
     )
     options = (
@@ -689,8 +689,8 @@ class PathTagsStep(Mp3Step):
     dry_run_safe = True  # parses the path, fills the working copy in memory
     description = (
         "Reads tags back out of the file's folders, the mirror of Move into folders: with the pattern "
-        "%albumartist%/%album%/%track% - %title% and the library root set in Import > Parse Filename (or "
-        "Rename / Export Files > Move into folders), Music/Queen/Jazz/03 - Fat Bottomed Girls.mp3 gives "
+        "%albumartist%/%album%/%track% - %title% and the library root set in Metadata > Parse Filename / Field (or "
+        "File > Rename / Export / Move > Move into folders), Music/Queen/Jazz/03 - Fat Bottomed Girls.mp3 gives "
         "album artist, album, track and title. Only EMPTY tags are filled; existing values are never "
         "replaced. The confidence reflects how well the path fits the pattern (a folder shared by several "
         "files of the run counts for more); below the threshold the match is listed under Needs review. "
@@ -715,7 +715,7 @@ class PathTagsStep(Mp3Step):
         if not root or not os.path.isdir(root):
             return StepResult.nothing(
                 note="Folder-path tags skipped: no library root folder "
-                "(choose one in Parse Filename with a path pattern, or in Rename / Export Files > Move into folders)"
+                "(choose one in Parse Filename with a path pattern, or in File > Rename / Export / Move > Move into folders)"
             )
         if not _is_under(str(ctx.mp3.path), root):
             return StepResult.nothing()
@@ -1449,7 +1449,7 @@ class RenameStep(Mp3Step):
     key = "rename"
     label = "Rename by saved pattern"
     description = (
-        "Renames the file with the pattern you last used in File > Rename / Export Files (and its "
+        "Renames the file with the pattern you last used in File > Rename / Export / Move (and its "
         "zero-pad/ASCII choices), without overwriting anything; logged for Undo Last Rename. Always runs "
         "last, after the file is saved. Off until a pattern has been used."
     )
@@ -1461,7 +1461,7 @@ class RenameStep(Mp3Step):
         self.options = (
             _pattern_option(
                 "pattern", "Filename pattern",
-                "Kept as saved; clear it (Use fallback) to follow the pattern last used in Rename / Export Files. Placeholders like %artist% and %title%.",
+                "Kept as saved; clear it (Use fallback) to follow the pattern last used in Rename / Export / Move. Placeholders like %artist% and %title%.",
                 settings, (lambda: settings.saved_rename_pattern()) if settings else (lambda: ""),
                 "the last Rename / Export pattern", _preview_filename(settings),
             ),
@@ -1472,7 +1472,7 @@ class RenameStep(Mp3Step):
         pattern, _source = resolve_pattern(self, ctx, settings.saved_rename_pattern)
         if not pattern:
             return StepResult.nothing(
-                note="Rename skipped: no rename pattern saved yet (use File > Rename / Export Files once)"
+                note="Rename skipped: no rename pattern saved yet (use File > Rename / Export / Move once)"
             )
         if not work.title.strip():
             return StepResult.nothing(note="Rename skipped: the file has no title")
@@ -1503,7 +1503,7 @@ class MoveIntoFoldersStep(Mp3Step):
     key = "move_into_folders"
     label = "Move into library folders"
     description = (
-        "Moves the file into the library root (chosen in File > Rename / Export Files > Move into folders) "
+        "Moves the file into the library root (chosen in File > Rename / Export / Move > Move into folders) "
         "by a pattern such as %albumartist%/%album%/%track% - %title%; missing folders are created, nothing "
         "is overwritten, and it is logged for Undo Last Rename. Runs last, after the file is saved. Off by "
         "default. Empty folders left behind are not removed."
@@ -1526,7 +1526,7 @@ class MoveIntoFoldersStep(Mp3Step):
         root = settings.library_root
         if not root or not os.path.isdir(root):
             return StepResult.nothing(
-                note="Move skipped: no library root folder (choose one in File > Rename / Export Files > Move into folders)"
+                note="Move skipped: no library root folder (choose one in File > Rename / Export / Move > Move into folders)"
             )
         pattern, _source = resolve_pattern(self, ctx, settings.saved_move_pattern)
         ctx.save()  # the engine's save stage comes after the "last" steps

@@ -133,8 +133,9 @@ def preference_sections() -> list[PrefSection]:
         PrefSection("fixing", "Fixing", (
             PrefSpec(
                 KEY_DELETE_BACKUP, "Delete .bak backup files automatically after a successful fix", "bool", False,
-                help="Off by default: mp3val keeps a .bak copy of each original file when "
-                     "fixing integrity issues. Turn this on to delete those backups once a fix completes.",
+                help="Off by default: Fix Integrity Issues keeps the original beside the new file as <name>.mp3.bak. "
+                     "If you turn this on, the program deletes that backup for good after each fix, not to the "
+                     "Recycle Bin. You then cannot go back.",
             ),
         )),
         PrefSection(
@@ -172,7 +173,7 @@ def preference_sections() -> list[PrefSection]:
                            "list misbehaves. Also on with the environment variable MP3REDACTOR_NOTES_DEBUG=1."),),
             actions=(PrefAction(
                 DELETE_NOTES_LOG_LABEL, delete_notes_log,
-                help="Deletes the troubleshooting log at once. It is not a setting, so OK and Cancel do not undo it.",
+                help="Deletes the troubleshooting log at once and for good, not to the Recycle Bin. Cancel does not bring it back.",
             ), PrefAction(
                 CLEAR_NOTES_CACHE_LABEL, clear_notes_cache,
                 help="Deletes every stored answer at once (asks first). It is not a setting, so OK and Cancel "

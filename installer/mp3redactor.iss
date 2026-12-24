@@ -3,7 +3,7 @@
 ; MP3REDACTOR_BUILD=folder; it starts faster than the one-file exe, which unpacks itself at every start) into the
 ; user's own programs folder, with a Start menu entry. The one-file dist\mp3redactor.exe stays the portable download.
 ; Like the release exe, it does not bundle the external tools (mp3val.exe, keyfinder-cli.exe): put them in
-; {app}\tools, or on PATH (README.md).
+; {app}\tools, or on PATH (ABOUT.md, "What you need").
 ;
 ; Build:   build_exe.bat (it builds both programs and passes /DUpdateContract), or by hand:
 ;          iscc /DAppBuild=2026-11-26#02 /DUpdateContract=<python -m redactor_common.release contract-path> installer\mp3redactor.iss

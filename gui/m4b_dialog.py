@@ -45,7 +45,7 @@ SIDECAR_LABEL = "Also write metadata.opf and a cover image beside the audiobook 
 SIDECAR_TIP = (
     "Library apps read a book's details from metadata.opf and its cover from cover.jpg in the book's own "
     "folder, so use this when the audiobook is alone in its folder. Earlier copies of those two files there "
-    "are replaced."
+    "go to the Recycle Bin and are replaced."
 )
 COVER_BOX = 150
 
@@ -331,7 +331,8 @@ class M4bDialog(OwnedDialog):
             return
         if output.exists():
             reply = QMessageBox.question(
-                self, "Replace File?", f"{output.name} already exists. Replace it?",
+                self, "Replace File?", f"{output.name} already exists. Replace it?\n\nThe old audiobook goes to the Recycle Bin. If that "
+                "fails, it stays beside the new one.",
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
             )
             if reply != QMessageBox.StandardButton.Yes:

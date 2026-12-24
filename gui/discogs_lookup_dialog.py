@@ -77,7 +77,7 @@ class DiscogsLookupDialog(CoverSaveMixin, LookupDialogBase):
                 f"Finding the Discogs release for {len(albums)} folder(s) -- one album per folder -- by "
                 "Artist + Album (and Year) from the tags, or an 'Artist - Album (Year)' folder name, then "
                 "matching each file to its track by number, then by title. Other pressings of the album are "
-                "listed under Other Matches. Untick anything you don't trust, then Apply; changes are "
+                "listed under Other Matches. Untick each match that is not correct, then Apply; changes are "
                 "written on Save. Discogs allows about one request per second, so this takes a few "
                 "seconds per album." + LINK_TIP
             ),

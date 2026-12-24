@@ -67,7 +67,8 @@ def run_info(args: argparse.Namespace, out: Output) -> int:
 def add_set_parser(sub) -> None:
     parser = sub.add_parser(
         "set", help="change tag fields",
-        description="Set or empty ID3 tag fields and save each file in place. An empty value removes the tag.",
+        description="Set or empty ID3 tag fields and save each file in place. An empty value removes the tag. "
+                    "No copy of the old file is kept: preview with -n first.",
     )
     add_path_arguments(parser)
     parser.add_argument("-s", "--set", dest="assignments", action="append", default=[], metavar="FIELD=VALUE",

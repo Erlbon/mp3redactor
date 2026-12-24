@@ -1,7 +1,7 @@
 """
 core/ffmpeg_probe.py -- deep integrity check, loudness measurement,
 and format probing, all via the real bundled ffmpeg.exe/ffprobe.exe
-(tools/, gitignored -- see README.md's "Building the .exe" section for
+(tools/, gitignored -- see docs/DEVELOPING.md's "Building the .exe" section for
 where they come from) rather than mocked subprocess calls. A real
 process exercises the actual argument list, stdout/stderr parsing, and
 exit-code handling far more convincingly than asserting which mock
