@@ -45,7 +45,9 @@ pywin32>=306; sys_platform == "win32"
 # in code -- only the pip package name differs. Third-party fork, not
 # the canonical aubio release; swap back to plain "aubio" (+ MSVC Build
 # Tools) if that provenance ever becomes a concern.
-aubio-ledfx
+# Below 1.0: 1.0.0 (2026-12-22) has no aubio.source, which core/bpm_detector.py and
+# core/key_detector.py read files with.
+aubio-ledfx<1.0
 
 # Key detection (core/key_detector.py, the port of libkeyfinder) does its
 # FFTs and filtering in numpy. aubio already pulls it in; listed because
