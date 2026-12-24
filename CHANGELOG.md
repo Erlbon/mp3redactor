@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24#01 -- Help and messages in plain English
+
+- **Help > About is rewritten.** The sentences are short, and a warning comes before each step that changes or deletes files.
+  It now also has the table of all menus and shortcuts.
+- **Clearer questions before files change.** Redact, Fix Integrity Issues, the replace question for audiobooks and the
+  question about unsaved changes now say what happens to your files, and if you can go back.
+- **The .bak setting is clear.** Tools > Preferences > Fixing now says that the automatic delete is permanent.
+- **Command line help.** `set`, `rename`, `move` and `analyze --save` now say that they have no undo or keep no copy.
+- **Correct menu names.** The Redact recipe named two menu items by their old names.
+- README.md is now a short page for users. The text for developers is in docs/DEVELOPING.md.
+- The program itself works as before.
+
 ## 2026-12-11#01 -- the erlbon logo in the About box
 
 - **The About box has a bottom row**: "made by erlbon" on the left and the erlbon logo in the right corner. Both open
@@ -115,8 +127,8 @@
 - **The Play window lets go of a file before it is saved, renamed or moved.** An open player held the file, and
   Windows refused the rename or the save. The window stays open.
 - **Fetch Lyrics is paced.** At most two lookups run at once, and they start at least half a second apart (it ran
-  one per processor core). LRCLIB is a free service. lyricy already gives every request a 10-15 s timeout (review
-  card 53, checked in its source).
+  one per processor core). LRCLIB is a free service. lyricy already gives every request a 10-15 s timeout (checked in its
+  source).
 - **A history that cannot be written is still reported.** The library's journal no longer raises when a line
   cannot be written; mp3redactor now notices and shows "The change history could not be written" once, as before.
 
@@ -453,7 +465,7 @@ From the 2026-10-16 independent code review (batch 4); the shared parts are in r
 - Fixed: the folder question started a new count walk on every tick of "Include subfolders" without waiting for the one before (threads piling up, some still running when the window closed); there is one walk at a time now and the newest choice is counted last. The evidence panel's picture cache could raise an error when two threads touched it (a stress run reproduced it); it is locked now.
 - Fixed (shared): a lookup that is redirected to another host no longer carries an API key, token or cookie along; only http and https redirects are followed, never ftp or file, at most five of them; hostile JSON (nested a hundred thousand levels deep) is reported as an unreadable answer instead of crashing.
 - Tests: tests/test_batch4_review_fixes.py (undo of a created and of a refreshed note through the real History dialog, a refresh on a faked network drive with and without a backup folder, the setting in Preferences and the settings bundle, drive and share roots, `--link` matching, the count walks, the cache under threads); each failed before the fix. The Recycle Bin is never touched by tests.
-- Note for the owner: a note entry in History is now labelled "Note created" / "Note refreshed"; the history entry of a refresh has kind `note-update`.
+- Note: a note entry in History is now labelled "Note created" / "Note refreshed"; the history entry of a refresh has kind `note-update`.
 
 ## 2026-10-16#04 -- Create Notes: namesakes, generic titles, best guesses, number words and more are judged correctly
 

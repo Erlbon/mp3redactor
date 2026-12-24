@@ -62,7 +62,7 @@ class MusicBrainzLocalLookupDialog(MusicBrainzLookupDialog):
             "Id if they have one, else by Artist + Album (or a barcode typed into Album), then matching each "
             "file to its track by number, title and length. Other editions are listed under Other Matches. "
             "Label, catalogue number and country are filled too; MusicBrainz genres and covers are not in the "
-            "offline data. Untick anything you don't trust, then Apply; changes are written on Save." + by_sound
+            "offline data. Untick each match that is not correct, then Apply; changes are written on Save." + by_sound
             + LINK_TIP
         )
 

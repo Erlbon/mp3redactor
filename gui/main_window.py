@@ -309,13 +309,12 @@ DEFAULT_RENAME_PATTERN = "%track% - %artist% - %title%"
 
 # Shown at the top of the Redact results: Redact isn't on the in-app Undo stack.
 REDACT_UNDO_NOTE = (
-    "Redact can't be undone with Undo. The original of each changed file was sent to the Recycle Bin: "
-    "restore it from there to go back. Where the Recycle Bin is not available (a network share or "
-    "removable drive) the original was kept beside the file as <name>.redact-orig.mp3 instead; such files "
-    "are named in the notes below. When the Integrity step fixed a file ('Fix problems', on by default), "
-    "mp3val's backup is also left beside it as <name>.mp3.bak, unless Tools > "
-    "Preferences > Fixing deletes .bak files automatically. Leftover .redact-orig.mp3 and .bak files are plain "
-    "copies of the original: delete them in Explorer once you are happy with the result."
+    "Undo does not reverse Redact. The original of each changed file went to the Recycle Bin. To go back, "
+    "restore it from there. On a drive without a Recycle Bin (a network share or a removable drive), the original "
+    "stays beside the file as <name>.redact-orig.mp3; the notes below name these files. If the integrity step fixed "
+    "a file ('Fix problems', on by default), it also left a backup beside it as <name>.mp3.bak, unless Tools > "
+    "Preferences > Fixing deletes .bak files automatically. The .redact-orig.mp3 and .bak files are copies of the "
+    "original: delete them yourself when the result is correct."
 )
 
 # Help > About shows this file (bundled by mp3redactor.spec).
@@ -745,8 +744,8 @@ class MainWindow(QMainWindow):
     # -- about/changelog ----------------------------------------------------
 
     def open_about_dialog(self) -> None:
-        # ABOUT.md is the user-facing description (features, the command
-        # line), bundled as a data asset like CHANGELOG.md; README.md is
+        # ABOUT.md is the user's page (features, menus, the command line),
+        # bundled as a data asset like CHANGELOG.md; docs/DEVELOPING.md is
         # the developer's page.
         dialog = AboutDialog(
             app_name=APP_NAME,
@@ -2341,7 +2340,8 @@ class MainWindow(QMainWindow):
         reply = QMessageBox.question(
             self,
             "Unsaved changes",
-            f"You have unsaved tag changes. Are you sure you want to {action_desc}?",
+            f"You have unsaved tag changes. Are you sure you want to {action_desc}?\n\n"
+            "You cannot get the unsaved changes back.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # Enter keeps the edits; discarding takes a deliberate click (card 14)
         )
@@ -2752,7 +2752,9 @@ class MainWindow(QMainWindow):
             self,
             "Redact all files?",
             f"Nothing is selected. Redact {which}?\n\n"
-            "Each file is fixed and saved in place; the original goes to the Recycle Bin.",
+            "Redact saves each changed file in place, and Undo does not reverse it. The original goes to the Recycle "
+            "Bin. On a drive without one (a network share or a removable drive), it stays beside the file as "
+            "<name>.redact-orig.mp3.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
         )
         return shown if reply == QMessageBox.StandardButton.Yes else []
@@ -2835,18 +2837,17 @@ class MainWindow(QMainWindow):
             return
 
         backup_note = (
-            "mp3val will delete the .bak backup once each fix completes "
-            "(per your Settings)."
+            "The program does NOT keep the originals: after each fix it deletes the .bak backup for good, not to the "
+            "Recycle Bin (Tools > Preferences > Fixing)."
             if self.settings.delete_backup_after_fix
-            else "mp3val creates a .bak backup of each original file before "
-            "modifying it."
+            else "The program keeps each original beside the new file as <name>.mp3.bak. To go back, use that file."
         )
         reply = QMessageBox.question(
             self,
             "Fix File Integrity Issues?",
-            f"Attempt to fix {len(targets)} file(s) with mp3val?\n\n"
-            f"{backup_note} Not every issue it detects is fixable -- some "
-            "files may still show WARNING/ERROR afterward.",
+            f"Fix {len(targets)} file(s)?\n\n"
+            "This changes the files on disk, and Undo does not reverse it. "
+            f"{backup_note}\n\nSome problems have no fix. Those files still show WARNING or ERROR after it.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
         )
         if reply != QMessageBox.StandardButton.Yes:

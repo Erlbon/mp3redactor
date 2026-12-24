@@ -63,7 +63,8 @@ def _follow_move(old_path: str, new_path: str) -> None:
 def add_rename_parser(sub) -> None:
     parser = sub.add_parser(
         "rename", help="rename files by a tag pattern",
-        description="Rename each MP3 from its tags. Never overwrites: a name that is taken gets (2), (3)...",
+        description="Rename each MP3 from its tags. Never overwrites: a name that is taken gets (2), (3)... "
+                    "There is no undo: preview with -n first.",
     )
     add_path_arguments(parser)
     add_pattern_options(parser, pattern_required=False)
@@ -90,7 +91,8 @@ def add_move_parser(sub) -> None:
     parser = sub.add_parser(
         "move", help="move files into folders under a library root",
         description="Move (or copy) each MP3 to <root>/<pattern>, the pattern may contain / to make sub-folders, "
-                    "e.g. \"%albumartist%/%album%/%track% - %title%\". Never overwrites.",
+                    "e.g. \"%albumartist%/%album%/%track% - %title%\". Never overwrites. "
+                    "There is no undo: preview with -n first.",
     )
     add_path_arguments(parser)
     add_pattern_options(parser, pattern_required=True)

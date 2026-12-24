@@ -76,8 +76,8 @@ def test_number_tracks_menu_item_is_gone(window):
     assert "number_tracks" not in window.action_registry
     assert "Number Tracks" not in _labels(_menu(window, "Metadata"))
     assert "Auto-Number" in _labels(_menu(window, "Edit"))
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Number Tracks…" not in readme
+    for page in ("README.md", "ABOUT.md"):
+        assert "Number Tracks…" not in (ROOT / page).read_text(encoding="utf-8"), page
 
 
 def _preset_dialog(files, padding=3, remembered=None):
@@ -242,6 +242,6 @@ def test_clear_list_and_a_new_open_clear_the_filter(window, tmp_path):
     assert _visible(window) == {"a.mp3", "b.mp3", "c.mp3"}
 
 
-def test_readme_documents_filter_list():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Filter List" in readme and "Ctrl+F" in readme
+def test_about_documents_filter_list():
+    about = (ROOT / "ABOUT.md").read_text(encoding="utf-8")
+    assert "Filter List" in about and "Ctrl+F" in about

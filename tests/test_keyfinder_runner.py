@@ -10,7 +10,7 @@ def test_detect_key_tool_missing(mock_find_tool):
     # find_tool() returning None (not found on PATH or bundled) is
     # forced explicitly rather than relied on as a sandbox-environment
     # fact -- a real keyfinder-cli.exe now genuinely lives in this
-    # project's tools/ for local manual verification (see README.md),
+    # project's tools/ for local manual verification (see docs/DEVELOPING.md),
     # so leaving this to "the sandbox happens not to have one" would
     # make the test pass or fail depending on that, the same lesson
     # test_bpm_detector.py's aubio-guarded-import test already learned.

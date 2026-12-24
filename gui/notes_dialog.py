@@ -61,7 +61,7 @@ from redactor_common.gui.owned_dialog import OwnedDialog
 
 log = logging.getLogger("mp3redactor.notes")
 
-DISCOGS_NOTE = "Discogs token not set: notes will be thinner (Tools > API Keys…)."
+DISCOGS_NOTE = "Discogs token not set: the notes will hold less text (Tools > API Keys…)."
 DEFAULT_SIZE = (1100, 700)
 
 # Confidence colours: a tinted background with dark text, readable in a light and a dark theme.

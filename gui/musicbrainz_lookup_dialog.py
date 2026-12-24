@@ -126,7 +126,7 @@ class MusicBrainzLookupDialog(CoverSaveMixin, LookupDialogBase):
             f"Finding the MusicBrainz release for {len(albums)} folder(s) -- one album per folder -- "
             "by Artist + Album (from the tags, or an 'Artist - Album' folder name), then matching "
             "each file to its track by number, title and length. Other editions of the album are "
-            "listed under Other Matches. Untick anything you don't trust, then Apply; changes are "
+            "listed under Other Matches. Untick each match that is not correct, then Apply; changes are "
             "written on Save. MusicBrainz is queried at most once per second, so this takes a few "
             "seconds per album." + by_sound + LINK_TIP
         )
