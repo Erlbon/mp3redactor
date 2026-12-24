@@ -37,7 +37,6 @@ there -- this project just hadn't wired them in yet, unlike epub/cbz.
 
 import dataclasses
 import os
-import shutil
 from pathlib import Path
 
 from PyQt6.QtCore import QItemSelection, QItemSelectionModel, QSize, Qt, QTimer
@@ -192,6 +191,7 @@ from redactor_common.gui.remove_or_delete import DELETE, REMOVE, ask_remove_or_d
 from redactor_common.gui.command_palette import add_command_palette
 from redactor_common.gui.case_conversion_dialog import CaseConversionDialog
 from redactor_common.gui.search_replace_dialog import FILENAME_FIELD_KEY, SearchReplaceDialog
+from redactor_common.core.move_plan import execute_move
 from redactor_common.core.os_utils import rename_no_clobber
 from redactor_common.core.rename_pattern import unique_path, validate_filename_stem
 from redactor_common.gui.context_menu import show_table_context_menu
@@ -1657,12 +1657,13 @@ class MainWindow(QMainWindow):
         def do_one(planned, _index: int) -> None:
             mp3, old_path, new_path = planned
             try:
-                if export_mode:
-                    shutil.copy2(old_path, new_path)
-                else:
-                    os.rename(old_path, new_path)
+                # execute_move never overwrites: a file may have appeared under this name after the preview
+                execute_move(str(old_path), str(new_path), copy=export_mode)
+                if not export_mode:
                     mp3.path = Path(new_path)
                     renamed.append((str(old_path), str(new_path)))
+            except FileExistsError:
+                errors.append(f"{Path(old_path).name}: {Path(new_path).name} already exists. Nothing was replaced.")
             except OSError as exc:
                 errors.append(f"{Path(old_path).name}: {exc}")
 

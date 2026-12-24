@@ -10,7 +10,8 @@
 - **Command line help.** `set`, `rename`, `move` and `analyze --save` now say that they have no undo or keep no copy.
 - **Correct menu names.** The Redact recipe named two menu items by their old names.
 - README.md is now a short page for users. The text for developers is in docs/DEVELOPING.md.
-- The program itself works as before.
+- **Rename / Export / Move never replaces a file.** Before, an export could replace a file that appeared in the folder after
+  the preview. On Linux, a rename could do the same. Now the program leaves that file alone and tells you.
 
 ## 2026-12-11#01 -- the erlbon logo in the About box
 
