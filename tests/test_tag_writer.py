@@ -302,8 +302,8 @@ def test_save_tags_explains_a_path_too_long_error_clearly(tmp_path, monkeypatch)
     mp3.apply_tags({"title": "Whatever"})
 
     assert save_tags(mp3) is False
-    assert "260-character limit" in mp3.save_error
-    assert "shorten the folder path" in mp3.save_error
+    assert "260 characters" in mp3.save_error
+    assert "shorter path" in mp3.save_error
 
 
 def test_save_tags_writes_bpm_to_the_tbpm_frame(tmp_path):

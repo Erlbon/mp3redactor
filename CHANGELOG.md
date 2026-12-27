@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27#01 -- the Recycle Bin never takes the wrong file
+
+- **Folders with a name that ends in a dot or a space, such as `R.E.M.`:** Windows drops the dot. Thus the Recycle Bin found
+  no file, or it took the file with the same name from a folder `R.E.M` beside it. Now the program does not send such a file
+  to the Recycle Bin. It keeps the file and tells you. If you chose a fallback folder, the file goes there.
+- **Some shared messages are clearer:** in the duplicates, overwrite and list windows, and when a path is too long.
+- The shared library is now redactor_common 2026-12-26-02.
+
 ## 2026-12-24#01 -- Help and messages in plain English
 
 - **Help > About is rewritten.** The sentences are short, and a warning comes before each step that changes or deletes files.
