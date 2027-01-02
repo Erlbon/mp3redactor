@@ -1,6 +1,23 @@
 """Shared test setup."""
 
 import pytest
+from PyQt6.QtCore import QEvent
+from PyQt6.QtWidgets import QApplication
+
+
+@pytest.fixture(autouse=True)
+def _delete_main_windows():
+    """A closed main window stays in memory until Python's garbage collection finds it. When that happened while Qt was
+    laying out a later test's window, the whole test run crashed. So each test's windows are deleted here, when it ends."""
+    yield
+    if QApplication.instance() is None:
+        return
+    from gui.main_window import MainWindow
+
+    for widget in QApplication.topLevelWidgets():
+        if isinstance(widget, MainWindow):
+            widget.deleteLater()
+    QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
 
 
 @pytest.fixture(autouse=True)
