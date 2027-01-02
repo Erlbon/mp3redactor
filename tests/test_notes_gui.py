@@ -11,7 +11,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import pytest  # noqa: E402
 from PyQt6.QtCore import Qt, QTimer  # noqa: E402
 from PyQt6.QtTest import QTest  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QFileDialog, QMessageBox  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QDialog, QFileDialog, QMessageBox  # noqa: E402
 
 from core.notes_flow import Fetchers  # noqa: E402
 from gui.notes_dialog import NotesReviewDialog  # noqa: E402
@@ -29,6 +29,8 @@ class Script:
         self.timer.start(20)
 
     def tick(self):
+        if self.done:
+            self.close_dialogs()
         if self.busy or self.done:
             return
         self.busy = True
@@ -40,11 +42,12 @@ class Script:
             self.error, self.done = traceback.format_exc(), True
         finally:
             self.busy = False
-        if self.done:
-            self.timer.stop()
-            for w in QApplication.topLevelWidgets():
-                if isinstance(w, NotesReviewDialog) and w.isVisible():
-                    w.done(0)
+
+    def close_dialogs(self):
+        """On every tick after the script has ended: a dialog that is still open, or opens later, would hold the test for ever."""
+        for w in QApplication.topLevelWidgets():
+            if isinstance(w, QDialog) and w.isVisible():
+                w.done(0)
 
 
 def review():
