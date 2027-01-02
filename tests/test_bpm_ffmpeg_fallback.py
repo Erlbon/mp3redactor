@@ -22,7 +22,7 @@ from core.tool_locator import find_tool
 EXE = Path("ffmpeg.exe")
 
 
-def _fake_aubio(monkeypatch, fail_on=None, bpm=128.0, beats=(1.0, 1.5)):
+def _fake_aubio(monkeypatch, fail_on=None, beats=(1.0, 1.5)):
     """A fake aubio whose source() raises for paths ending in `fail_on`;
     records every path it was asked to open."""
     opened: list[str] = []
@@ -39,7 +39,6 @@ def _fake_aubio(monkeypatch, fail_on=None, bpm=128.0, beats=(1.0, 1.5)):
     tempo = MagicMock()
     tempo.side_effect = [True, True]
     tempo.get_last_s.side_effect = list(beats)
-    tempo.get_bpm.return_value = bpm
     fake = MagicMock()
     fake.source.side_effect = source
     fake.tempo.return_value = tempo
@@ -60,7 +59,7 @@ def _ffmpeg(written: list):
 def test_direct_success_never_touches_ffmpeg(monkeypatch):
     opened = _fake_aubio(monkeypatch)
     with patch("core.bpm_detector.run_tool") as run, patch("core.bpm_detector.find_tool") as find:
-        assert bd.detect_bpm(Path("song.mp3")) == (128.0, STATUS_OK, "")
+        assert bd.detect_bpm(Path("song.mp3")) == (120.0, STATUS_OK, "")
     assert opened == ["song.mp3"]
     run.assert_not_called()
     find.assert_not_called()
@@ -77,7 +76,7 @@ def test_decode_failure_retries_once_through_ffmpeg_and_cleans_up(monkeypatch):
         return MagicMock(returncode=0, stderr="")
 
     with patch("core.bpm_detector.find_tool", return_value=EXE), patch("core.bpm_detector.run_tool", side_effect=run):
-        assert bd.detect_bpm(Path("song.mp3")) == (128.0, STATUS_OK, "")
+        assert bd.detect_bpm(Path("song.mp3")) == (120.0, STATUS_OK, "")
     (cmd,) = commands
     assert cmd[0] == str(EXE) and "-i" in cmd and cmd[cmd.index("-i") + 1] == "song.mp3"
     for flag, value in (("-ac", "1"), ("-ar", str(bd.FFMPEG_DECODE_RATE)), ("-t", str(bd.FFMPEG_DECODE_SECONDS)), ("-f", "wav")):

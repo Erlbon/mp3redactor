@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02#01 -- Detect BPM is right for tracks that fade out
+
+- **Detect BPM measures the whole track.** Before, it used the tempo at the very end. That tempo was wrong for some tracks with
+  a quiet end: one track of 107 BPM got 160. Now it uses the typical time between the beats of the whole track.
+- **Files you already tagged keep their old BPM.** To correct one, run Detect BPM on it again and save.
+
 ## 2026-12-27#01 -- the Recycle Bin never takes the wrong file
 
 - **Folders with a name that ends in a dot or a space, such as `R.E.M.`:** Windows drops the dot. Thus the Recycle Bin found
