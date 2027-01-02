@@ -36,7 +36,7 @@ def _install_fake_aubio(monkeypatch, source_factory, tempo_factory):
     monkeypatch.setitem(sys.modules, "aubio", fake_aubio)
 
 
-def test_detect_bpm_uses_get_bpm_when_available(monkeypatch):
+def test_detect_bpm_needs_two_beats(monkeypatch):
     fake_source = MagicMock()
     fake_source.samplerate = 44100
     # Two reads: one full hop (a "beat"), then a short final read to stop the loop.
@@ -45,7 +45,6 @@ def test_detect_bpm_uses_get_bpm_when_available(monkeypatch):
     fake_tempo = MagicMock()
     fake_tempo.side_effect = [True, False]  # beat detected on first call only
     fake_tempo.get_last_s.return_value = 1.0
-    fake_tempo.get_bpm.return_value = 128.0
 
     _install_fake_aubio(
         monkeypatch,
@@ -56,27 +55,21 @@ def test_detect_bpm_uses_get_bpm_when_available(monkeypatch):
     from core.bpm_detector import detect_bpm
 
     bpm, status, message = detect_bpm(Path("song.mp3"))
-    # Only one beat detected -> "not enough detected beats" branch,
-    # confirming the <2-beats guard fires before get_bpm() is even trusted.
     assert status == STATUS_ERROR
     assert "not enough" in message
     assert bpm is None
 
 
-def test_detect_bpm_success_with_two_beats(monkeypatch):
+def test_detect_bpm_is_not_moved_by_the_end_of_the_track(monkeypatch):
     fake_source = MagicMock()
     fake_source.samplerate = 44100
-    # Three reads: two beats detected, then a short final read to stop the loop.
-    fake_source.side_effect = [
-        (b"\x00" * 4, 512),
-        (b"\x00" * 4, 512),
-        (b"\x00" * 4, 100),
-    ]
+    # Six beats, then a short final read to stop the loop.
+    fake_source.side_effect = [(b"\x00" * 4, 512)] * 6 + [(b"\x00" * 4, 100)]
 
     fake_tempo = MagicMock()
-    fake_tempo.side_effect = [True, True, False]
-    fake_tempo.get_last_s.side_effect = [1.0, 1.5]  # 0.5s apart -> 120 BPM
-    fake_tempo.get_bpm.return_value = 120.0
+    fake_tempo.side_effect = [True] * 6 + [False]
+    fake_tempo.get_last_s.side_effect = [1.0, 1.5, 2.0, 2.5, 3.0, 3.375]  # 0.5s apart -> 120 BPM, until the last one
+    fake_tempo.get_bpm.return_value = 160.0  # what aubio says at the end of a track that fades out
 
     _install_fake_aubio(
         monkeypatch,

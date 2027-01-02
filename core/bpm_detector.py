@@ -125,16 +125,11 @@ def _analyze(aubio, source_path: str) -> tuple[float | None, str, str]:
     if len(beat_times) < 2:
         return None, STATUS_ERROR, "not enough detected beats to estimate a tempo"
 
-    bpm = tempo_detector.get_bpm()
-    if not bpm or bpm <= 0:
-        # get_bpm() can be unreliable right after a short read; fall
-        # back to the median inter-beat interval, same approach the
-        # aubio CLI itself uses (see its process_tempo.flush()).
-        intervals = [b - a for a, b in zip(beat_times, beat_times[1:])]
-        intervals.sort()
-        median_interval = intervals[len(intervals) // 2]
-        if median_interval <= 0:
-            return None, STATUS_ERROR, "could not derive a tempo from detected beats"
-        bpm = 60.0 / median_interval
+    # Not get_bpm(): that is aubio's estimate at the end of the track, which drifts when the music fades out.
+    intervals = [b - a for a, b in zip(beat_times, beat_times[1:])]
+    intervals.sort()
+    median_interval = intervals[len(intervals) // 2]
+    if median_interval <= 0:
+        return None, STATUS_ERROR, "could not derive a tempo from detected beats"
 
-    return round(bpm, 1), STATUS_OK, ""
+    return round(60.0 / median_interval, 1), STATUS_OK, ""
