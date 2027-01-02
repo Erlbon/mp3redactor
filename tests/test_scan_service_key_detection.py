@@ -119,7 +119,7 @@ def test_run_key_detection_workers_capped_at_file_count(_mock_cpu, _mock_detect)
     assert kwargs["max_workers"] == 2
 
 
-def _slow_fake_detect_key(path, override_path=None):
+def _slow_fake_detect_key(path, override_path=None, ffmpeg_path=None):
     # A real keyfinder-cli call takes far longer than the main thread needs to
     # notice a cancel; an instant fake let the worker finish all five files
     # before the main thread woke up (a flaky failure that depended on thread
@@ -145,4 +145,5 @@ def test_run_key_detection_should_cancel_stops_further_dispatch(mock_detect):
 
     updated = [mp3 for mp3 in files if mp3.key_status != STATUS_UNCHECKED]
     assert 1 <= len(updated) <= 2
+    assert all(mp3.key_status == STATUS_OK for mp3 in updated)
     assert 1 <= mock_detect.call_count <= 2
