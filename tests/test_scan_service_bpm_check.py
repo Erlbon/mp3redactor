@@ -8,6 +8,7 @@ not just assumed the way subprocess-based keyfinder-cli's GIL release
 could be.
 """
 
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
@@ -91,7 +92,13 @@ def test_run_bpm_check_workers_capped_at_file_count(_mock_cpu, _mock_detect):
     assert kwargs["max_workers"] == 2
 
 
-@patch("core.scan_service.detect_bpm", side_effect=_fake_detect_bpm)
+def _slow_fake_detect_bpm(path, *args, **kwargs):
+    # Time for the cancel to land: see _slow_fake_detect_key() in test_scan_service_key_detection.py.
+    time.sleep(0.05)
+    return _fake_detect_bpm(path)
+
+
+@patch("core.scan_service.detect_bpm", side_effect=_slow_fake_detect_bpm)
 def test_run_bpm_check_should_cancel_stops_further_dispatch(mock_detect):
     # max_workers=1 keeps this close to deterministic (only one
     # detect_bpm() call in flight at a time), but not exactly -- there's
